@@ -1,0 +1,64 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "meshguard_orchestrator",
+  "front_man": "meshguard_coordinator",
+  "available": false,
+  "reason": "Static browser-first orchestrator; uses client-side MVP Profile 0.3 discovery, grounded site actions, and origin-checked peer action bridges.",
+  "tools": [
+    {
+      "name": "list_presets",
+      "description": "List the 3 built-in real-world supply-chain audit presets available on the MeshGuard Orchestrator.",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "parse_manifest",
+      "description": "Parse a package.json or requirements.txt document into normalized dependencies, ecosystem metadata, and project license.",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "manifestText": { "type": "string" },
+          "repoName": { "type": "string" }
+        },
+        "required": ["manifestText"]
+      }
+    },
+    {
+      "name": "compute_scorecard",
+      "description": "Aggregate CVE intelligence and Policy Guard results into a weighted 0-100 Security & License Scorecard with letter grade and prioritized remediation.",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repoName": { "type": "string" },
+          "cveScore": { "type": "number" },
+          "policyScore": { "type": "number" },
+          "findings": { "type": "array" }
+        },
+        "required": ["repoName", "cveScore", "policyScore"]
+      }
+    },
+    {
+      "name": "publish_quarantine_advisory",
+      "description": "Irreversible governance action: emit a signed repository quarantine advisory freezing releases until critical CVE or license conflicts are resolved.",
+      "effect": "irreversible",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repoName": { "type": "string" },
+          "severity": { "type": "string", "enum": ["CRITICAL", "HIGH"] },
+          "reason": { "type": "string" },
+          "blockingIds": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "required": ["repoName", "severity", "reason"]
+      }
+    }
+  ]
+}

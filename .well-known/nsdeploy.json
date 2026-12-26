@@ -1,0 +1,21 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "meshguard_orchestrator",
+      "front_man": "meshguard_coordinator",
+      "aliases": [
+        "meshguard_orchestrator",
+        "meshguard_coordinator"
+      ],
+      "url": "meshguard_orchestrator"
+    }
+  ],
+  "imports": [
+    "cve_intel",
+    "policy_guard"
+  ],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "meshguard_orchestrator",
+  "front_man": "meshguard_coordinator",
+  "available": false,
+  "reason": "Static browser-first orchestrator; uses client-side MVP Profile 0.3 discovery, grounded site actions, and origin-checked peer action bridges."
+}

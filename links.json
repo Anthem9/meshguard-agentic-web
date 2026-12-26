@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "networks": {
+    "meshguard_orchestrator": {
+      "cve_intel": "https://anthem9.github.io/meshguard-agentic-web/cve-agent/cve_intel_network",
+      "policy_guard": "https://anthem9.github.io/meshguard-agentic-web/policy-agent/policy_guard_network"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MeshGuard — Federated Open Agentic Web Supply-Chain Security Orchestrator</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.4 12 23C16.6 21.4 20 16.8 20 11.5V5.5L12 2Z" stroke="#38bdf8" stroke-width="1.8" />
+          <circle cx="12" cy="11" r="2.2" fill="#10b981" />
+          <path d="M12 13.2V17.5M9.8 11H6.5M14.2 11H17.5" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">
+          MeshGuard
+          <span class="pill pill-cyan">MVP PROFILE 0.3</span>
+          <span id="byok-status-badge" class="pill pill-emerald">DETERMINISTIC ZERO-KEY MODE</span>
+        </h1>
+        <div class="brand-sub">Federated Open Agentic Web for Autonomous Open-Source Supply-Chain &amp; Repository Security Verification</div>
+      </div>
+    </div>
+
+    <nav class="row artifact-bar" aria-label="Published Open Agentic Web artifacts">
+      <a href="./agent-manifest.json" target="_blank">agent-manifest.json</a>
+      <a href="./.well-known/agent-manifest.json" target="_blank">.well-known/agent-manifest.json</a>
+      <a href="./agent-mcp.json" target="_blank">agent-mcp.json</a>
+      <a href="./links.json" target="_blank">links.json</a>
+      <a href="./meshguard_orchestrator.network.json" target="_blank">meshguard_orchestrator.network.json</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Top Row: Audit Input + Live Federated Graph -->
+    <section class="grid-2-top">
+      <div class="card">
+        <div class="card-head">
+          <h2>1. Repository Audit Target &amp; Presets</h2>
+          <span class="muted" style="font-size:12px;">Zero-backend · Runs 100% in browser</span>
+        </div>
+
+        <div id="preset-grid" class="preset-grid" aria-label="One-click preset audits"></div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label" for="repo-name-input">Repository Slug</label>
+            <input id="repo-name-input" type="text" placeholder="owner/repo" />
+          </div>
+          <div>
+            <label class="field-label" for="project-license-select">Project SPDX License</label>
+            <select id="project-license-select">
+              <option value="MIT">MIT</option>
+              <option value="Apache-2.0">Apache-2.0</option>
+              <option value="BSD-3-Clause">BSD-3-Clause</option>
+              <option value="GPL-3.0-only">GPL-3.0-only</option>
+              <option value="UNLICENSED">Proprietary / UNLICENSED</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <label class="field-label" for="manifest-input">Dependency Manifest (package.json or requirements.txt)</label>
+          <textarea id="manifest-input" rows="6"></textarea>
+        </div>
+
+        <details class="advanced-box">
+          <summary>GitHub Actions Workflow YAML (.github/workflows/ci.yml) &amp; Peer Link Overrides</summary>
+          <div style="margin-top: 10px;">
+            <label class="field-label" for="workflow-input">Workflow YAML</label>
+            <textarea id="workflow-input" rows="5"></textarea>
+          </div>
+          <div class="form-grid-2" style="margin-top: 10px;">
+            <div>
+              <label class="field-label" for="cve-link-input">Peer Link: cve_intel</label>
+              <input id="cve-link-input" type="text" />
+            </div>
+            <div>
+              <label class="field-label" for="policy-link-input">Peer Link: policy_guard</label>
+              <input id="policy-link-input" type="text" />
+            </div>
+          </div>
+          <button id="save-links-btn" type="button" class="btn btn-secondary" style="margin-top:6px;">Save Browser-Local Link Overrides (§3.3)</button>
+        </details>
+
+        <div class="row" style="margin-top: 12px; justify-content: space-between;">
+          <div class="row">
+            <label class="row muted" style="font-size:12px;">
+              <input id="has-lockfile-toggle" type="checkbox" style="width:auto;" />
+              Committed Lockfile
+            </label>
+            <label class="row muted" style="font-size:12px;">
+              <input id="live-osv-toggle" type="checkbox" style="width:auto;" />
+              Live OSV.dev Enrichment
+            </label>
+          </div>
+          <div class="row">
+            <button id="reset-consent-btn" type="button" class="btn btn-secondary">Reset Consents</button>
+            <button id="run-audit-btn" type="button" class="btn btn-primary">Run Federated Audit</button>
+          </div>
+        </div>
+
+        <div id="audit-status-banner" class="status-banner" role="status">
+          Ready. Click <strong>Run Federated Audit</strong> to dynamically discover remote CVE and Policy agents across origins with explicit consent.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>2. Live Federated Agent Topology &amp; Handshakes</h2>
+          <span class="muted" style="font-size:12px;">3 Independent Origins · Explicit Consent Gate</span>
+        </div>
+
+        <div id="topology-container"></div>
+        <div id="handshake-cards" class="handshake-grid"></div>
+        <div id="artifact-inspector" class="inspector-box"></div>
+      </div>
+    </section>
+
+    <!-- Middle Row: Scorecard & Findings -->
+    <section class="card">
+      <div class="card-head">
+        <h2>3. Security &amp; License Scorecard</h2>
+        <div class="row">
+          <button id="export-json-btn" type="button" class="btn btn-secondary" disabled>Export JSON</button>
+          <button id="export-md-btn" type="button" class="btn btn-secondary" disabled>Export Markdown</button>
+          <button id="quarantine-btn" type="button" class="btn btn-danger" disabled>Publish Quarantine Advisory (Irreversible)</button>
+        </div>
+      </div>
+
+      <div id="scorecard-section">
+        <div class="empty-state">No audit executed yet. Select a preset and click <strong>Run Federated Audit</strong> to generate a multi-origin Security &amp; License Scorecard.</div>
+      </div>
+      <div id="quarantine-receipt" class="receipt-box" hidden></div>
+      <div id="llm-synthesis-box" class="synthesis-box" hidden></div>
+
+      <div class="card-head" style="margin-top: 16px; margin-bottom: 6px;">
+        <h2>Prioritized Findings &amp; Remediation Commands</h2>
+        <div id="severity-filters" class="row"></div>
+      </div>
+      <div id="findings-container"></div>
+    </section>
+
+    <!-- Bottom Row: Message-Trace Waterfall + BYOK Pluggable Inference & Agent Chat -->
+    <section class="grid-2-bottom">
+      <div class="card">
+        <div class="card-head">
+          <h2>4. Live Cross-Origin Message-Trace Waterfall</h2>
+          <span class="muted" style="font-size:12px;">CORS · Schema Validation · sly_data Filtering · Bridge Calls</span>
+        </div>
+        <div id="waterfall-container"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>5. Pluggable Inference (BYOK) &amp; Live Agent Chat</h2>
+          <span class="muted" style="font-size:12px;">Key stays in browser · Router-only (§4)</span>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label" for="byok-provider-select">LLM Router Provider</label>
+            <select id="byok-provider-select">
+              <option value="openai">OpenAI (api.openai.com)</option>
+              <option value="otari">Otari (api.otari.ai)</option>
+              <option value="openrouter">OpenRouter (openrouter.ai)</option>
+              <option value="gemini">Google Gemini</option>
+              <option value="anthropic">Anthropic</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="byok-model-input">Model Hint</label>
+            <input id="byok-model-input" type="text" value="gpt-4o-mini" />
+          </div>
+        </div>
+
+        <div class="row">
+          <input id="byok-key-input" type="password" placeholder="Optional BYOK API key (session memory only, never sent to peers)" data-agent-check="key" style="flex: 1;" />
+          <button id="byok-save-btn" type="button" class="btn btn-secondary" data-agent-check="key-save">Save Key</button>
+          <button id="byok-clear-btn" type="button" class="btn btn-secondary">Clear</button>
+        </div>
+
+        <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div>
+
+        <div class="row">
+          <textarea id="chat-input" rows="2" placeholder="Ask meshguard_coordinator (runs published Neuro SAN graph on your router when BYOK key is active)..." data-agent-check="input" style="flex: 1;"></textarea>
+          <button id="chat-send-btn" type="button" class="btn btn-primary" data-agent-check="send">Send</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Explicit Cross-Origin Consent Dialog (MVP Profile 0.3 §3.2 & §5) -->
+  <dialog id="consent-dialog" class="mg-dialog" aria-labelledby="consent-title">
+    <h3 id="consent-title">Approve Cross-Origin Peer Agent Contact?</h3>
+    <p class="muted" style="margin:0;font-size:13px;">
+      Per Open Agentic Web MVP Profile 0.3 (§3.2 &amp; §5), MeshGuard requests your approval before contacting an external agent origin.
+    </p>
+    <dl class="consent-kv">
+      <dt>Destination Origin</dt>
+      <dd id="consent-origin"></dd>
+      <dt>Target Network</dt>
+      <dd id="consent-network"></dd>
+      <dt>Purpose</dt>
+      <dd id="consent-purpose"></dd>
+      <dt>Allowed sly_data</dt>
+      <dd id="consent-sly-list"></dd>
+      <dt>BYOK Key Isolation</dt>
+      <dd style="color:#86efac;">ENFORCED — Caller router key is NEVER sent to peer origins (§4)</dd>
+    </dl>
+    <div class="dialog-actions">
+      <button id="consent-decline" type="button" class="btn btn-secondary">Decline</button>
+      <button id="consent-allow-once" type="button" class="btn btn-secondary">Allow Once</button>
+      <button id="consent-allow-session" type="button" class="btn btn-primary">Approve Origin for Session</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

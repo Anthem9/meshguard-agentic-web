@@ -1,0 +1,19 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "policy_guard_network",
+      "front_man": "policy_guard_lead",
+      "aliases": [
+        "policy_guard_network",
+        "policy_guard",
+        "policy_guard_lead"
+      ],
+      "url": "policy_guard_network"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
