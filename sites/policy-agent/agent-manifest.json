@@ -1,0 +1,86 @@
+{
+  "brand": "MeshGuard Policy & Supply-Chain Agent",
+  "networks": [
+    {
+      "name": "policy_guard_network",
+      "front_man": "policy_guard_lead",
+      "hocon": "./policy_guard_network.network.json",
+      "description": "Independent federated SPDX license compatibility, SBOM, dependency pinning, and GitHub Actions supply-chain hygiene agent.",
+      "tags": [
+        "open-agentic-web",
+        "license",
+        "spdx",
+        "sbom",
+        "github-actions",
+        "supply-chain"
+      ],
+      "sample_queries": [
+        "Check SPDX license compatibility for a commercial MIT project using AGPL-3.0 and GPL-3.0 dependencies.",
+        "Audit a GitHub Actions workflow using pull_request_target and unpinned @main actions.",
+        "Generate an SBOM summary and dependency pinning score for this repository."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "mock": false,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:4171",
+    "http://127.0.0.1:4172"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Accepts federated discovery and cross-origin action bridge requests from approved MeshGuard origins after explicit visitor consent. Never requests or stores caller LLM keys."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "policy_guard_network",
+    "front_man": "policy_guard_lead",
+    "available": false,
+    "reason": "Static edge agent site; exposes deterministic browser-callable SPDX/SBOM/GHA policy actions and an origin-checked postMessage bridge."
+  },
+  "theme": {
+    "primary": "#10b981"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "policy_guard_network",
+        "front_man": "policy_guard_lead",
+        "aliases": [
+          "policy_guard_network",
+          "policy_guard",
+          "policy_guard_lead"
+        ],
+        "url": "policy_guard_network"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "audit_supply_chain_policy",
+      "check_spdx_licenses",
+      "audit_github_actions",
+      "enforce_license_block_policy"
+    ]
+  }
+}

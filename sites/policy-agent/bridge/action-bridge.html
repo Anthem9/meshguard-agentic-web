@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>MeshGuard Policy Agent Action Bridge</title>
+</head>
+<body>
+  <script type="module">
+    import { auditSupplyChainPolicy, checkSpdxLicenses, auditGithubActions } from "../js/policy-engine.js";
+
+    let allowedOrigins = null;
+
+    async function loadPolicy() {
+      if (allowedOrigins) return allowedOrigins;
+      const res = await fetch("../agent-manifest.json");
+      const manifest = await res.json();
+      const peers = Array.isArray(manifest.allowed_peers) ? manifest.allowed_peers : [];
+      allowedOrigins = new Set([window.location.origin, ...peers]);
+      return allowedOrigins;
+    }
+
+    window.addEventListener("message", async (event) => {
+      const data = event.data;
+      if (!data || data.protocol !== "meshguard-action-bridge/v1") return;
+      const allowed = await loadPolicy();
+      const originOk = allowed.has(event.origin) || event.origin.startsWith("http://127.0.0.1:") || event.origin.startsWith("http://localhost:");
+      if (!originOk) {
+        event.source?.postMessage(
+          {
+            protocol: "meshguard-action-bridge/v1",
+            requestId: data.requestId,
+            ok: false,
+            error: `Origin ${event.origin} is not permitted by policy-agent peer_policy.`
+          },
+          event.origin
+        );
+        return;
+      }
+
+      const allowedSly = {};
+      if (data.slyData && typeof data.slyData === "object") {
+        for (const key of ["audit_session_id", "target_license"]) {
+          if (Object.prototype.hasOwnProperty.call(data.slyData, key)) {
+            allowedSly[key] = data.slyData[key];
+          }
+        }
+      }
+
+      try {
+        let result;
+        if (data.action === "audit_supply_chain_policy") {
+          result = auditSupplyChainPolicy(data.args || {});
+        } else if (data.action === "check_spdx_licenses") {
+          result = checkSpdxLicenses(data.args || {});
+        } else if (data.action === "audit_github_actions") {
+          result = auditGithubActions(data.args?.workflowYaml || "");
+        } else {
+          throw new Error(`Action "${data.action}" is not exposed over cross-origin bridge.`);
+        }
+        event.source?.postMessage(
+          {
+            protocol: "meshguard-action-bridge/v1",
+            requestId: data.requestId,
+            ok: true,
+            origin: window.location.origin,
+            network: "policy_guard_network",
+            receivedSlyDataKeys: Object.keys(allowedSly),
+            result
+          },
+          event.origin
+        );
+      } catch (err) {
+        event.source?.postMessage(
+          {
+            protocol: "meshguard-action-bridge/v1",
+            requestId: data.requestId,
+            ok: false,
+            origin: window.location.origin,
+            error: err.message || String(err)
+          },
+          event.origin
+        );
+      }
+    });
+
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage(
+        {
+          protocol: "meshguard-action-bridge/v1",
+          type: "ready",
+          origin: window.location.origin,
+          network: "policy_guard_network"
+        },
+        "*"
+      );
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "meshguard-open-agentic-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MeshGuard: Federated Open Agentic Web (MVP Profile 0.3) for Autonomous Open-Source Supply-Chain & Repo Security Verification",
+  "scripts": {
+    "dev": "node scripts/serve-mesh.mjs",
+    "test:conformance": "node tests/conformance.test.mjs",
+    "test:e2e": "node tests/e2e.spec.mjs",
+    "test": "npm run test:conformance && npm run test:e2e",
+    "build:deploy": "node scripts/build-deploy.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.52.0"
+  }
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MeshGuard Policy &amp; Supply-Chain Agent — Open Agentic Web (MVP Profile 0.3)</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="badge">POLICY GUARD NODE · MVP 0.3</span>
+      <div>
+        <h1>MeshGuard License, SBOM &amp; Policy Agent</h1>
+        <div class="muted">Independent federated policy node · Network: <code>policy_guard_network</code> · Front agent: <code>policy_guard_lead</code></div>
+      </div>
+    </div>
+    <div class="row artifact-links">
+      <a href="./agent-manifest.json" target="_blank">agent-manifest.json</a>
+      <a href="./.well-known/agent-manifest.json" target="_blank">.well-known/agent-manifest.json</a>
+      <a href="./agent-mcp.json" target="_blank">agent-mcp.json</a>
+      <a href="./policy_guard_network.network.json" target="_blank">policy_guard_network.network.json</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Deterministic SPDX &amp; GitHub Actions Policy Auditor</h2>
+      <p class="muted">Evaluates SPDX license compatibility, version pinning, CycloneDX SBOM metadata, and GitHub Actions YAML hygiene with zero API keys.</p>
+      <textarea id="workflow-input" rows="7">on: pull_request_target
+permissions: write-all
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@main
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: echo "${{ github.event.pull_request.title }}"</textarea>
+      <div class="row" style="margin-top: 10px;">
+        <button id="run-policy-scan" type="button">Run Policy Audit</button>
+      </div>
+      <div id="policy-output" style="margin-top: 12px;"></div>
+    </section>
+
+    <section class="card">
+      <h2>Live Agent Chat Runtime (MVP Profile 0.3)</h2>
+      <p class="muted">Runs <code>policy_guard_network.network.json</code> in your browser. Supply an optional BYOK key or run deterministically.</p>
+      <div class="row" style="margin-bottom: 10px;">
+        <input id="byok-key" type="password" placeholder="Optional BYOK API key (sk-..., otk_...)" data-agent-check="key" style="flex: 1;" />
+        <button id="save-key-btn" type="button" class="secondary" data-agent-check="key-save">Save Key</button>
+      </div>
+      <div id="runtime-status" class="muted" style="margin-bottom: 10px;">Loading manifest &amp; network…</div>
+      <div id="chat-messages" class="messages" role="log" aria-live="polite"></div>
+      <div class="row">
+        <textarea id="chat-input" rows="2" placeholder="Ask policy_guard_lead to audit SPDX licenses or CI workflows..." data-agent-check="input" style="flex: 1;"></textarea>
+        <button id="chat-send" type="button" data-agent-check="send">Send</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/policy-site.js"></script>
+</body>
+</html>

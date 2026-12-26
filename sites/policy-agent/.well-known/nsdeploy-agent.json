@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "policy_guard_network",
+  "front_man": "policy_guard_lead",
+  "available": false,
+  "reason": "Static edge agent site; exposes deterministic browser-callable SPDX/SBOM/GHA policy actions and an origin-checked postMessage bridge."
+}

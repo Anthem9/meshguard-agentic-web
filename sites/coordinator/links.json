@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "networks": {
+    "meshguard_orchestrator": {
+      "cve_intel": "http://127.0.0.1:4172/cve_intel_network",
+      "policy_guard": "http://127.0.0.1:4173/policy_guard_network"
+    }
+  }
+}

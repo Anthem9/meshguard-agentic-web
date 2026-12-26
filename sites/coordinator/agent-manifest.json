@@ -1,0 +1,86 @@
+{
+  "brand": "MeshGuard Federated Security Orchestrator",
+  "networks": [
+    {
+      "name": "meshguard_orchestrator",
+      "front_man": "meshguard_coordinator",
+      "hocon": "./meshguard_orchestrator.network.json",
+      "description": "Federated Open Agentic Web orchestrator that discovers remote CVE intelligence and License/SBOM/CI policy agent sites across origins, enforces explicit user consent and sly_data boundaries, and generates auditable supply-chain scorecards.",
+      "tags": [
+        "open-agentic-web",
+        "security",
+        "supply-chain",
+        "federated-agents",
+        "sbom"
+      ],
+      "sample_queries": [
+        "Audit the Legacy Node/Express Billing API preset across CVE Intelligence and Policy Guard peers.",
+        "Parse a package.json manifest and compute a weighted security and license scorecard.",
+        "Publish a signed quarantine advisory for critical supply-chain findings."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "mock": false,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:4172",
+    "http://127.0.0.1:4173"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts only the federated security peer origins listed in allowed_peers (or visitor-bound link overrides) after explicit visitor approval. Never transmits caller LLM keys to peer sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "meshguard_orchestrator",
+    "front_man": "meshguard_coordinator",
+    "available": false,
+    "reason": "Static browser-first orchestrator; uses client-side MVP Profile 0.3 discovery, grounded site actions, and origin-checked peer action bridges."
+  },
+  "theme": {
+    "primary": "#38bdf8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "meshguard_orchestrator",
+        "front_man": "meshguard_coordinator",
+        "aliases": [
+          "meshguard_orchestrator",
+          "meshguard_coordinator"
+        ],
+        "url": "meshguard_orchestrator"
+      }
+    ],
+    "imports": [
+      "cve_intel",
+      "policy_guard"
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "list_presets",
+      "parse_manifest",
+      "compute_scorecard",
+      "publish_quarantine_advisory"
+    ]
+  }
+}

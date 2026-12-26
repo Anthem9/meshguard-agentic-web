@@ -1,0 +1,78 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "policy_guard_network",
+  "front_man": "policy_guard_lead",
+  "available": false,
+  "reason": "Static edge agent site; exposes deterministic browser-callable SPDX/SBOM/GHA policy actions and an origin-checked postMessage bridge.",
+  "tools": [
+    {
+      "name": "audit_supply_chain_policy",
+      "description": "Run complete SPDX license compatibility, dependency pinning, CycloneDX SBOM summary, and GitHub Actions hygiene checks.",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectLicense": { "type": "string" },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "version": { "type": "string" },
+                "license": { "type": "string" },
+                "ecosystem": { "type": "string" }
+              },
+              "required": ["name", "version"]
+            }
+          },
+          "workflowYaml": { "type": "string" },
+          "hasLockfile": { "type": "boolean" }
+        },
+        "required": ["dependencies"]
+      }
+    },
+    {
+      "name": "check_spdx_licenses",
+      "description": "Evaluate SPDX license compatibility matrix between the target project license and all declared dependencies.",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectLicense": { "type": "string" },
+          "dependencies": { "type": "array" }
+        },
+        "required": ["dependencies"]
+      }
+    },
+    {
+      "name": "audit_github_actions",
+      "description": "Inspect GitHub Actions YAML for SHA pinning, pull_request_target checkout risks, excessive token permissions, and expression injection.",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workflowYaml": { "type": "string" }
+        },
+        "required": ["workflowYaml"]
+      }
+    },
+    {
+      "name": "enforce_license_block_policy",
+      "description": "Write an irreversible CI license-blocking policy rule denying specified SPDX identifiers in merge gates.",
+      "effect": "irreversible",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repoName": { "type": "string" },
+          "deniedLicenses": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "enforceStrictShaPinning": { "type": "boolean" }
+        },
+        "required": ["repoName", "deniedLicenses"]
+      }
+    }
+  ]
+}
